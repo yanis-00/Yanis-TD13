@@ -3,6 +3,7 @@ import pytest
 from analytics import (
     align_series,
     calculate_base_100,
+    calculate_close_range,
     calculate_period_return,
     calculate_relative_performance,
 )
@@ -45,3 +46,7 @@ def test_align_series_without_common_dates_returns_empty_lists():
     instrument = make_rows("A", [1.0])
     benchmark = [{"date": "2027-01-01", "ticker": "B", "close": 1.0}]
     assert align_series(instrument, benchmark) == ([], [])
+
+
+def test_calculate_close_range_returns_min_and_max():
+    assert calculate_close_range(make_rows("X", [105.0, 100.0, 110.0])) == (100.0, 110.0)
