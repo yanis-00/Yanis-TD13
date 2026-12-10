@@ -503,3 +503,8 @@ Environment constraints:
 - The Yahoo Finance provider requires internet access.
 
 Checkpoint evidence is stored under `evidence/`, in one folder per checkpoint and then one folder per GitHub username (currently `evidence/checkpoint-a/`; Checkpoint C is added at the end of TD12).
+
+## CI / CD Workflow
+
+Every pull request runs `ruff` (lint and format check) and `pytest` via `.github/workflows/ci.yml`.
+Merges to `main` with `feat:` or `fix:` automatically create a SemVer tag via `.github/workflows/release.yml`.
