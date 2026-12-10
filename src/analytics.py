@@ -32,7 +32,7 @@ def calculate_relative_performance(
     return instrument_return - benchmark_return
 
 
-def calculate_base_100(prices):
+def calculate_base_100(prices, base=100.0):
     first_close = prices[0]["close"]
     result = []
 
@@ -41,7 +41,7 @@ def calculate_base_100(prices):
             {
                 "date": row["date"],
                 "ticker": row["ticker"],
-                "value": row["close"] / first_close * 100,
+                "value": row["close"] / first_close * base,
             }
         )
 
