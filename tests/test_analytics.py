@@ -55,3 +55,8 @@ def test_calculate_close_range_returns_min_and_max():
 def test_calculate_period_return_rejects_empty_prices():
     with pytest.raises(ValueError):
         calculate_period_return([])
+
+
+def test_calculate_base_100_custom_base():
+    res = calculate_base_100(make_rows("X", [50.0, 75.0]), base=1000.0)
+    assert [r["value"] for r in res] == [1000.0, 1500.0]
