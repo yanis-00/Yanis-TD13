@@ -43,3 +43,8 @@ def calculate_base_100(prices):
         )
 
     return result
+
+
+def calculate_close_range(prices):
+    closes = [row["close"] for row in prices]
+    return min(closes), max(closes)
