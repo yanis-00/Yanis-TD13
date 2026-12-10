@@ -50,3 +50,8 @@ def test_align_series_without_common_dates_returns_empty_lists():
 
 def test_calculate_close_range_returns_min_and_max():
     assert calculate_close_range(make_rows("X", [105.0, 100.0, 110.0])) == (100.0, 110.0)
+
+
+def test_calculate_period_return_rejects_empty_prices():
+    with pytest.raises(ValueError):
+        calculate_period_return([])
